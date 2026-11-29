@@ -697,19 +697,12 @@
     }
 
     .project-card {
-      position: relative;
       background: rgba(22, 27, 34, 0.6);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      cursor: pointer;
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
       isolation: isolate;
-    }
-
-    .project-card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
     }
 
     .project-card:hover {
@@ -717,6 +710,11 @@
       box-shadow: 0 16px 48px rgba(88,166,255,0.15);
       border-color: var(--accent);
       z-index: 3;
+    }
+
+    .project-card:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .project-card-inner { padding: var(--card-space); }
@@ -754,34 +752,20 @@
     }
 
     .project-overlay {
-      position: absolute;
-      left: 50%;
-      width: min(420px, calc(100% + 2.5rem));
-      top: 100%;
-      margin-top: 0.4rem;
-      background:
-        radial-gradient(circle at 88% 14%, rgba(88,166,255,0.18) 0%, transparent 48%),
-        linear-gradient(160deg, rgba(22,27,34,0.98) 0%, rgba(13,17,23,0.98) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      padding: 1.25rem;
-      border: 1px solid var(--accent-border);
-      border-radius: 12px;
-      box-shadow: 0 20px 42px rgba(0,0,0,0.45);
+      max-height: 0;
+      padding: 0 var(--card-space);
       opacity: 0;
-      transform: translate(-50%, 8px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      pointer-events: none;
-      max-height: none;
-      overflow-y: visible;
-      z-index: 4;
+      overflow: hidden;
+      border-top: 0 solid var(--border);
+      transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.25s ease;
     }
 
-    .project-card:hover .project-overlay {
+    .project-card:hover .project-overlay,
+    .project-card:focus-within .project-overlay {
+      max-height: 32rem;
+      padding: 0 var(--card-space) var(--card-space);
       opacity: 1;
-      transform: translate(-50%, 0);
-      pointer-events: auto;
+      border-top-width: 1px;
     }
 
     .project-overlay h4 {
@@ -985,38 +969,10 @@
         border-color: var(--border);
       }
 
-      .project-card.mobile-expanded {
-        transform: translateY(-2px);
-        border-color: var(--accent);
-        box-shadow: 0 12px 30px rgba(88,166,255,0.12);
-      }
-
       .project-overlay {
-        position: static;
-        left: auto;
-        top: auto;
-        width: 100%;
-        opacity: 0;
-        transform: translateY(-0.4rem);
-        pointer-events: none;
-        background: transparent;
-        border: 0;
-        border-top: 0 solid var(--border);
-        border-radius: 0;
-        box-shadow: none;
-        max-height: 0;
-        overflow: hidden;
-        margin-top: 0;
-        padding: 0 var(--card-space);
-        transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.3s ease, padding 0.25s ease;
-      }
-
-      .project-card.mobile-expanded .project-overlay {
-        opacity: 1;
-        transform: none;
-        pointer-events: auto;
-        border-top-width: 1px;
         max-height: 32rem;
+        opacity: 1;
+        border-top-width: 1px;
         padding: 0 var(--card-space) var(--card-space);
       }
     }
@@ -1153,49 +1109,107 @@
     </div>
   </section>
 
-  <!-- ── Spotlight: BookofJarv & KodeKouncil ────────────────────── -->
+  <!-- ── Project Portfolio ─────────────────────────────────────── -->
   <section id="projects" style="padding-top: var(--section-space);">
     <div class="section-wrap">
-      <div class="section-label"><i class="fas fa-star"></i> Flagship Projects</div>
-      <h2 class="section-title">What I'm Building</h2>
+      <div class="section-label"><i class="fas fa-code-branch"></i> Project Portfolio</div>
+      <h2 class="section-title">Labs, Playbooks & Builds</h2>
       <p class="section-sub">
-        Two passion projects that define my work: BookofJarv is my personal journey and knowledge base. KodeKouncil is a community initiative to make IT education accessible to everyone.
+        A collection of hands-on infrastructure, cloud operations, and learning projects. Hover over a card or focus it with your keyboard to see its scope; details stay visible on touch screens.
       </p>
 
-      <div class="spotlight-grid">
-        <!-- BookofJarv -->
-        <div class="spotlight-card jarv">
-          <div class="spotlight-icon"><i class="fas fa-book"></i></div>
-          <h3>BookofJarv</h3>
-          <p>
-            My personal technical journal and resource hub. Every project, lab, lesson, and breakthrough documented in one place. From networking fundamentals to advanced automation, this is where I share everything I learn.
-          </p>
-          <div class="spotlight-tags">
-            <span class="tag">Network Engineering</span>
-            <span class="tag green">Automation</span>
-            <span class="tag">Cloud Infrastructure</span>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-card-inner">
+            <div class="project-card-icon" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+            <span class="project-card-tag">Cloud Operations</span>
+            <h3>HarborTech Operations Playbook</h3>
+            <p class="project-card-desc">A cloud operations and virtualization portfolio built around realistic operational scenarios.</p>
           </div>
-          <a href="https://bookofjarv.dev" class="spotlight-link" target="_blank">
-            Explore <i class="fas fa-arrow-right"></i>
-          </a>
+          <div class="project-overlay">
+            <h4>Project scope</h4>
+            <p>Documents a simulated cloud operations internship through environment-readiness checks, AWS sandbox boundaries, virtualization work, and scenario-based operational analysis.</p>
+            <ul class="project-overlay-meta">
+              <li><strong>Focus:</strong> Cloud operations, virtualization, and evidence-based troubleshooting</li>
+              <li><strong>Format:</strong> Coursework playbook and operational portfolio</li>
+            </ul>
+            <div class="project-overlay-links">
+              <a href="https://github.com/bookofjarv/HarborTech-Operations-Playbook" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
+            </div>
         </div>
+        </article>
 
-        <!-- KodeKouncil -->
-        <div class="spotlight-card kouncil">
-          <div class="spotlight-icon"><i class="fas fa-users"></i></div>
-          <h3>KodeKouncil</h3>
-          <p>
-            A collaborative learning community built on the belief that everyone deserves quality IT education. We host workshops, code reviews, study groups, and real project work. It's where passion meets purpose.
-          </p>
-          <div class="spotlight-tags">
-            <span class="tag gold">Community</span>
-            <span class="tag gold">Mentorship</span>
-            <span class="tag gold">Learning</span>
+        <article class="project-card">
+          <div class="project-card-inner">
+            <div class="project-card-icon" aria-hidden="true"><i class="fas fa-server"></i></div>
+            <span class="project-card-tag">Homelab</span>
+            <h3>Homelab & Project Inventory</h3>
+            <p class="project-card-desc">An evidence-based inventory of homelab infrastructure and project documentation.</p>
           </div>
-          <a href="https://kodekouncil.dev" class="spotlight-link" target="_blank">
-            Join Us <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
+          <div class="project-overlay">
+            <h4>Project scope</h4>
+            <p>Tracks discovered repositories and the available homelab environment, including Windows Server and Hyper-V observations. Records what is verified and calls out unknowns rather than assuming infrastructure details.</p>
+            <ul class="project-overlay-meta">
+              <li><strong>Focus:</strong> Asset inventory, project notes, and infrastructure discovery</li>
+              <li><strong>Format:</strong> Private documentation repository</li>
+            </ul>
+            <div class="project-overlay-links">
+              <a href="https://github.com/bookofjarv/homelab-project-docs" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-inner">
+            <div class="project-card-icon" aria-hidden="true"><i class="fas fa-truck"></i></div>
+            <span class="project-card-tag">Network & Security</span>
+            <h3>Apex Logistics & Supply</h3>
+            <p class="project-card-desc">A fictional logistics company used as a practical infrastructure and security scenario.</p>
+          </div>
+          <div class="project-overlay">
+            <h4>Project scope</h4>
+            <p>Builds a structured path for securing a growing Chicago-area distribution company, from a fragile, unsegmented network toward a scalable on-premises environment.</p>
+            <ul class="project-overlay-meta">
+              <li><strong>Focus:</strong> CompTIA A+, Network+, Security+, network segmentation, and systems administration</li>
+              <li><strong>Scenario:</strong> 50 employees, remote field agents, and a newly acquired branch office</li>
+            </ul>
+            <div class="project-overlay-links">
+              <a href="https://github.com/bookofjarv/Apex-Logistics-and-Supply" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-inner">
+            <div class="project-card-icon" aria-hidden="true"><i class="fas fa-book"></i></div>
+            <span class="project-card-tag">Learning Journal</span>
+            <h3>BookofJarv</h3>
+            <p class="project-card-desc">My personal hub for documenting IT learning, technical projects, and career progression.</p>
+          </div>
+          <div class="project-overlay">
+            <h4>Project scope</h4>
+            <p>Collects my journey into network engineering, with labs, lessons learned, technical insights, automation work, and resources for other learners.</p>
+            <div class="project-overlay-links">
+              <a href="https://github.com/bookofjarv" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Explore GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-inner">
+            <div class="project-card-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+            <span class="project-card-tag">Community</span>
+            <h3>KodeKouncil</h3>
+            <p class="project-card-desc">A learning community focused on making IT education and practical experience accessible.</p>
+          </div>
+          <div class="project-overlay">
+            <h4>Project scope</h4>
+            <p>Supports collaborative learning through mentorship, workshops, study groups, code reviews, and real-world project work.</p>
+            <div class="project-overlay-links">
+              <a href="https://kodekouncil.dev" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Visit KodeKouncil</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
