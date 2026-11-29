@@ -878,49 +878,6 @@
       display: none;
     }
 
-    /* ── Lab walkthroughs ───────────────────────────────────────── */
-    .walkthrough-grid {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .walkthrough {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: var(--card-space);
-      scroll-margin-top: 5rem;
-    }
-
-    .walkthrough h3 {
-      margin-bottom: 0.6rem;
-      font-size: 1.15rem;
-    }
-
-    .walkthrough p {
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .walkthrough p strong { color: var(--text); }
-
-    .walkthrough summary {
-      color: var(--accent);
-      cursor: pointer;
-      font-weight: 700;
-      min-height: var(--touch-target);
-      padding: 0.5rem 0;
-    }
-
-    .walkthrough ol {
-      color: var(--muted);
-      display: grid;
-      gap: 0.65rem;
-      padding-left: 1.5rem;
-    }
-
-    .walkthrough li::marker { color: var(--accent); font-weight: 700; }
-
     /* ── Contact ─────────────────────────────────────────────────── */
     #contact .section-wrap {
       text-align: center;
@@ -965,13 +922,6 @@
       box-shadow: 0 4px 24px rgba(88,166,255,0.3);
     }
     .social-linkedin:hover { box-shadow: 0 8px 36px rgba(88,166,255,0.6); }
-
-    .social-email {
-      background: var(--surface);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-    .social-email:hover { border-color: var(--accent); box-shadow: 0 8px 28px rgba(88,166,255,0.2); }
 
     .social-youtube {
       background: var(--surface);
@@ -1230,7 +1180,6 @@
             </ul>
             <div class="project-overlay-links">
               <a href="https://github.com/bookofjarv/HarborTech-Operations-Playbook" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
-              <a href="#walkthrough-harbor" class="overlay-btn ghost">Lab walkthrough</a>
             </div>
           </div>
         </article>
@@ -1251,7 +1200,6 @@
             </ul>
             <div class="project-overlay-links">
               <a href="https://github.com/bookofjarv/homelab-project-docs" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
-              <a href="#walkthrough-homelab" class="overlay-btn ghost">Lab walkthrough</a>
             </div>
           </div>
         </article>
@@ -1272,67 +1220,8 @@
             </ul>
             <div class="project-overlay-links">
               <a href="https://github.com/bookofjarv/Apex-Logistics-and-Supply" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
-              <a href="#walkthrough-apex" class="overlay-btn ghost">Lab walkthrough</a>
             </div>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Lab Walkthroughs ───────────────────────────────────────── -->
-  <section id="walkthroughs">
-    <div class="section-wrap">
-      <div class="section-label"><i class="fas fa-list-check"></i> Learning in Progress</div>
-      <h2 class="section-title">Lab Walkthroughs</h2>
-      <p class="section-sub">
-        These projects are still in progress. Each walkthrough outlines the problem and the planned work, not a finished result.
-      </p>
-
-      <div class="walkthrough-grid">
-        <article class="walkthrough" id="walkthrough-harbor">
-          <span class="project-card-tag">Cloud Operations</span>
-          <h3>HarborTech: Cloud Operations</h3>
-          <p><strong>Problem:</strong> Cloud operations require knowing sandbox limits and documenting evidence before responding to an incident.</p>
-          <p><strong>Current work:</strong> Building a cloud operations playbook around sandbox boundaries and simulation scenarios.</p>
-          <details>
-            <summary>View planned walkthrough</summary>
-            <ol>
-              <li>Review the AWS sandbox's access, region, budget, and session boundaries.</li>
-              <li>Work through environment-readiness and simulated operations scenarios.</li>
-              <li>Document observations and use official references to prepare clear escalation notes.</li>
-            </ol>
-          </details>
-        </article>
-
-        <article class="walkthrough" id="walkthrough-homelab">
-          <span class="project-card-tag">Homelab</span>
-          <h3>Homelab: Infrastructure Inventory</h3>
-          <p><strong>Problem:</strong> An incomplete view of the lab makes it difficult to plan work and distinguish verified details from unknowns.</p>
-          <p><strong>Current work:</strong> Documenting available host and project details and identifying gaps in the inventory.</p>
-          <details>
-            <summary>View planned walkthrough</summary>
-            <ol>
-              <li>Review available project and host information without assuming missing details.</li>
-              <li>Document verified infrastructure and identify gaps, including virtualization and network configuration.</li>
-              <li>Update the inventory as access and new evidence become available.</li>
-            </ol>
-          </details>
-        </article>
-
-        <article class="walkthrough" id="walkthrough-apex">
-          <span class="project-card-tag">Network &amp; Security</span>
-          <h3>Apex Logistics: Infrastructure Planning</h3>
-          <p><strong>Problem:</strong> A fictional logistics company has a fragile, unsegmented network and no centralized identity management.</p>
-          <p><strong>Current work:</strong> Defining the infrastructure and security lab scenario for the company.</p>
-          <details>
-            <summary>View planned walkthrough</summary>
-            <ol>
-              <li>Review the company's users, remote access, branch office, and infrastructure needs.</li>
-              <li>Plan a virtualized environment with network segmentation and centralized identity.</li>
-              <li>Work toward security monitoring and document the configuration and lessons learned.</li>
-            </ol>
-          </details>
         </article>
       </div>
     </div>
@@ -1465,15 +1354,10 @@
       <div class="section-label"><i class="fas fa-envelope"></i> Get In Touch</div>
       <h2 class="section-title">Let's Connect</h2>
       <p class="section-sub">
-        Whether you want to collaborate, ask questions, or just chat about tech—I'd love to hear from you. Email me or find me on your favorite platform.
+        Whether you want to collaborate, ask questions, or just chat about tech—I'd love to hear from you. Find me on your favorite platform.
       </p>
 
       <div class="social-grid">
-        <a href="mailto:jarvisanderson76@gmail.com" class="social-card social-email">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
-          <span>Email</span>
-          <small>jarvisanderson76@gmail.com</small>
-        </a>
         <a href="https://linkedin.com/in/jarvis-anderson" target="_blank" class="social-card social-linkedin">
           <i class="fab fa-linkedin-in"></i>
           <span>LinkedIn</span>
