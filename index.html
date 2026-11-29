@@ -23,10 +23,9 @@
       --gold:      #e3b341;
       --gradient-primary: linear-gradient(135deg, #58a6ff, #3fb950);
       --gradient-secondary: linear-gradient(135deg, #e3b341, #f78166);
-      --gradient-accent: linear-gradient(180deg, rgba(88,166,255,0.15), rgba(63,185,80,0.1));
       --linkedin:  #0a66c2;
-      --youtube:   #ff0000;
-      --instagram: #e1306c;
+      --youtube:   #ff6b6b;
+      --instagram: #ff7b9d;
       --github:    #f0f6fc;
       --text:      #e6edf3;
       --muted:     #8b949e;
@@ -46,11 +45,32 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
+      overflow-wrap: anywhere;
       overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 300;
+      padding: 0.7rem 1rem;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: var(--radius);
+      font-weight: 700;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
 
     /* ── Navigation ─────────────────────────────────────────────── */
     nav {
@@ -101,7 +121,7 @@
       gap: 0.45rem;
       padding: 0.5rem 1rem !important;
       background: var(--gradient-primary) !important;
-      color: #fff !important;
+      color: var(--bg) !important;
       border-radius: var(--radius) !important;
       font-weight: 600;
       font-size: 0.9rem !important;
@@ -149,6 +169,8 @@
       z-index: 190;
       flex-direction: column;
       gap: 0.5rem;
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
@@ -173,6 +195,10 @@
 
     section[id] { scroll-margin-top: 5rem; }
 
+    main > section:not(#hero) {
+      border-top: 1px solid rgba(88, 166, 255, 0.08);
+    }
+
     .section-label {
       display: inline-flex;
       align-items: center;
@@ -193,10 +219,7 @@
       font-weight: 800;
       line-height: 1.2;
       margin-bottom: 1rem;
-      background: var(--gradient-accent);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--text);
     }
 
     .section-sub {
@@ -697,7 +720,7 @@
     }
 
     .project-card {
-      background: rgba(22, 27, 34, 0.6);
+      background: linear-gradient(155deg, rgba(28, 35, 48, 0.95), rgba(22, 27, 34, 0.96));
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -720,8 +743,16 @@
     .project-card-inner { padding: var(--card-space); }
 
     .project-card-icon {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .project-card h3 {
@@ -757,13 +788,13 @@
       opacity: 0;
       overflow: hidden;
       border-top: 0 solid var(--border);
-      transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.25s ease;
+      transition: opacity 0.25s ease;
     }
 
     .project-card:hover .project-overlay,
     .project-card:focus-within .project-overlay {
-      max-height: 32rem;
-      padding: 0 var(--card-space) var(--card-space);
+      max-height: none;
+      padding: var(--card-space);
       opacity: 1;
       border-top-width: 1px;
     }
@@ -884,7 +915,7 @@
 
     .social-linkedin {
       background: var(--gradient-primary);
-      color: #fff;
+      color: var(--bg);
       border-color: rgba(255,255,255,0.2);
       box-shadow: 0 4px 24px rgba(88,166,255,0.3);
     }
@@ -943,12 +974,12 @@
       }
 
       .hero-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
       }
 
       .hero-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
       }
 
       .section-wrap {
@@ -959,7 +990,7 @@
       .mission-grid,
       .journey-details,
       .focus-grid,
-      .services-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (hover: none), (pointer: coarse), (max-width: 768px) {
@@ -970,10 +1001,10 @@
       }
 
       .project-overlay {
-        max-height: 32rem;
+        max-height: none;
         opacity: 1;
         border-top-width: 1px;
-        padding: 0 var(--card-space) var(--card-space);
+        padding: var(--card-space);
       }
     }
 
@@ -988,12 +1019,23 @@
         flex-direction: column;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- ── Navigation ─────────────────────────────────────────────── -->
-  <nav>
+  <nav aria-label="Main navigation">
     <div class="nav-brand">BookofJarv</div>
     <ul class="nav-links">
       <li><a href="#mission"><i class="fas fa-flag"></i> Mission</a></li>
@@ -1017,6 +1059,7 @@
     <a href="https://linkedin.com/in/jarvis-anderson" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
   </div>
 
+  <main id="main" tabindex="-1">
   <!-- ── Hero Section ─────────────────────────────────────────── -->
   <section id="hero">
     <div class="hero-bg"></div>
@@ -1136,7 +1179,7 @@
             <div class="project-overlay-links">
               <a href="https://github.com/bookofjarv/HarborTech-Operations-Playbook" class="overlay-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View repository</a>
             </div>
-        </div>
+          </div>
         </article>
 
         <article class="project-card">
@@ -1333,6 +1376,7 @@
     </div>
   </section>
 
+  </main>
   <!-- ── Footer ──────────────────────────────────────────────── -->
   <footer>
     <p>&copy; 2024 Jarvis Anderson. Building networks, sharing knowledge, lifting others up.</p>
@@ -1343,39 +1387,32 @@
     const hamburger = document.querySelector('.hamburger');
     const mobileMenu = document.querySelector('.mobile-menu');
 
-    hamburger.addEventListener('click', () => {
-      const isOpen = hamburger.getAttribute('aria-expanded') !== 'true';
-      hamburger.setAttribute('aria-expanded', isOpen);
+    function setMenuOpen(isOpen) {
+      hamburger.setAttribute('aria-expanded', String(isOpen));
       hamburger.classList.toggle('open', isOpen);
       mobileMenu.classList.toggle('open', isOpen);
+    }
+
+    hamburger.addEventListener('click', () => {
+      setMenuOpen(hamburger.getAttribute('aria-expanded') !== 'true');
     });
 
     // Close mobile menu on link click
     document.querySelectorAll('.mobile-menu a').forEach(link => {
       link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
+        setMenuOpen(false);
       });
     });
 
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
+      if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        hamburger.focus();
       }
     });
 
-    // Smooth scroll for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href !== '#' && document.querySelector(href)) {
-          e.preventDefault();
-          document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
-        }
-      });
+    window.matchMedia('(min-width: 769px)').addEventListener('change', event => {
+      if (event.matches) setMenuOpen(false);
     });
   </script>
 </body>
